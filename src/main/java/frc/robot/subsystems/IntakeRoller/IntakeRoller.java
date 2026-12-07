@@ -55,7 +55,7 @@ public class IntakeRoller extends SubsystemBase {
       .withMotorInverted(INVERTED)
       .withIdleMode(MOTOR_MODE)
       .withStatorCurrentLimit(STATOR_CURRENT_LIMIT)
-      .withStatorCurrentLimit(SUPPLY_CURRENT_LIMIT);
+      .withSupplyCurrentLimit(SUPPLY_CURRENT_LIMIT);
 
   private TalonFX talonFX = new TalonFX(MOTOR_ID);
   private SmartMotorController motor = new TalonFXWrapper(talonFX, DCMotor.getFalcon500(1), smcConfig);

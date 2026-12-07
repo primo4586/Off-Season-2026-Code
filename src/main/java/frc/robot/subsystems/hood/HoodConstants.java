@@ -60,7 +60,7 @@ public class HoodConstants {
         public static final Angle SIM_HARD_HIGH_LIMIT = Degrees.of(36d);
         public static final Angle SIM_HARD_LOW_LIMIT = Degrees.of(0);
     //limits
-        public static Current STATOR_LIMIT = Amps.of(100);
+        public static Current STATOR_LIMIT = Amps.of(15);
         public static Current SUPPLY_LIMIT = Amps.of(50);
         public static Time CLOSED_LOOP_RAMP_RATE = Seconds.of(0.25);
         public static Time OPEN_LOOP_RAMP_RATE = Seconds.of(0.25);

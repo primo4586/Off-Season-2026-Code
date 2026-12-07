@@ -66,8 +66,8 @@ public class IntakeArmConstants {
     public static final double MAXVEL = 10;
     public static final double ACELERATION = 5;
     //LIMITS
-    public static final Current STATOR_CURRENT_LIMIT = Amps.of(100);
-    public static final Current SUPPLY_CURRENT_LIMIT = Amps.of(100);
+    public static final Current STATOR_CURRENT_LIMIT = Amps.of(50);
+    public static final Current SUPPLY_CURRENT_LIMIT = Amps.of(25);
     public static final Time RAMP_RATE = Seconds.of(0.2); 
     public static final Distance MID_POINT = Millimeters.of(150);
     public static final Distance ARM_LENGTH = Meters.of(0.56);

@@ -107,7 +107,7 @@ public class IntakeArm extends SubsystemBase {
         m_inputs.velocity = arm.getMotor().getMechanismVelocity().in(RPM);
         m_inputs.volts = arm.getMotor().getVoltage();
         m_inputs.statorCurrent = arm.getMotor().getStatorCurrent();
-        m_inputs.statorCurrent = arm.getMotor().getSupplyCurrent().get();
+        m_inputs.supplyCurrent = arm.getMotor().getSupplyCurrent().orElse(Amps.of(0));
         m_inputs.isTuning = SmartDashboard
                 .getBoolean("Mechanisms/Commands/" + SUBSYSTEM_TELEMETRY_NAME + "/Live Tuning/running", false);
         if (tuningTable.getEntry("voltage/enabled").getBoolean(false) && m_inputs.isTuning) {
@@ -161,7 +161,7 @@ public class IntakeArm extends SubsystemBase {
      */
     public Command OpenAndCloseIntake() {
 
-        return Commands.repeatingSequence(arm.setVoltage(Volts.of(-10)).withTimeout(0.5),
+        return Commands.repeatingSequence(arm.setVoltage(Volts.of(-5)).withTimeout(0.5),
                 Commands.waitTime(Seconds.of(0.2)),
                 arm.setVoltage(Volts.of(4)).withTimeout(Seconds.of(0.5)), Commands.waitTime(Seconds.of(0.2)));
 

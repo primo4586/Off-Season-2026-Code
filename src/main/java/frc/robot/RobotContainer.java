@@ -150,7 +150,7 @@ public class RobotContainer {
                 // setup defualt commands and commandgroupfactory
                 feeder.setDefaultCommand(feeder.set(0));
                 hood.setDefaultCommand(hood.set(0));
-                shooter.setDefaultCommand(shooter.run(RPM.of(0)));
+                shooter.setDefaultCommand(shooter.stop());
                 intakeRoller.setDefaultCommand(intakeRoller.set(0));
                 indexer.setDefaultCommand(indexer.set(0));
                 intakeArm.setDefaultCommand(intakeArm.setVoltage(Volts.of(0)));

@@ -117,6 +117,8 @@ public class Robot extends LoggedRobot {
     // robot's periodic
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
+    Logger.recordOutput("Power/BatteryVoltage", RobotController.getBatteryVoltage());
+    Logger.recordOutput("Power/BrownedOut", RobotController.isBrownedOut());
     SmartDashboard.putData("CommandScheduler", CommandScheduler.getInstance());
     Elastic.displayAll(timerTime);
     if(DriverStation.isEnabled()){

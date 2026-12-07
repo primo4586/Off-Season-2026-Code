@@ -66,7 +66,7 @@ public class TunerConstants {
                     // stator current limit to help avoid brownouts without impacting performance.
                     .withStatorCurrentLimit(kSlipCurrent)
                     .withStatorCurrentLimitEnable(true)
-                    .withSupplyCurrentLimit(50)
+                    .withSupplyCurrentLimit(45)
                     .withSupplyCurrentLimitEnable(true));
     private static final TalonFXConfiguration steerInitialConfigs = new TalonFXConfiguration()
             .withCurrentLimits(
@@ -75,7 +75,9 @@ public class TunerConstants {
                             // relatively low
                             // stator current limit to help avoid brownouts without impacting performance.
                             .withStatorCurrentLimit(Amps.of(40))
-                            .withStatorCurrentLimitEnable(true));
+                            .withStatorCurrentLimitEnable(true)
+                            .withSupplyCurrentLimit(20)
+                            .withSupplyCurrentLimitEnable(true));
     private static final CANcoderConfiguration encoderInitialConfigs = new CANcoderConfiguration();
     // Configs for the Pigeon 2; leave this null to skip applying Pigeon 2 configs
     private static final Pigeon2Configuration pigeonConfigs = null;

@@ -114,7 +114,8 @@ public class CommandGroupFactory {
     public Command interplateHood() {
         // return hood.run(PrimoCalc.interplateHood());
         // return hood.run(Degrees.of(0)); // static hood because its better
-        return hood.setVoltage(Volts.of(-3)); // im going insane
+        // Hold the calibrated low-angle setpoint instead of driving into the stop.
+        return hood.run(Degrees.of(0));
     }
 
     /**

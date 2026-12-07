@@ -34,6 +34,36 @@ import org.littletonrobotics.junction.Logger;
 
 public class DriveCommands {
   private static final double DEADBAND = 0.1;
+  private static final double MAX_TRANSLATION_ACCEL = 5.0; // m/s^2, tune on carpet
+  private static final double MAX_ANGULAR_ACCEL = 12.0; // rad/s^2
+
+  private static final class DriveLimiter {
+    private ChassisSpeeds previous = new ChassisSpeeds();
+    private double lastTime;
+    void reset(Drive drive) {
+      var rotation = drive.getRotation();
+      if (DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red) {
+        rotation = rotation.plus(new Rotation2d(Math.PI));
+      }
+      previous = ChassisSpeeds.fromRobotRelativeSpeeds(drive.getChassisSpeeds(), rotation);
+      lastTime = Timer.getFPGATimestamp();
+    }
+    ChassisSpeeds apply(ChassisSpeeds target) {
+      double now = Timer.getFPGATimestamp();
+      double dt = MathUtil.clamp(now - lastTime, 0.0, 0.05);
+      lastTime = now;
+      double dx = target.vxMetersPerSecond - previous.vxMetersPerSecond;
+      double dy = target.vyMetersPerSecond - previous.vyMetersPerSecond;
+      double norm = Math.hypot(dx, dy);
+      double scale = norm > 0 ? Math.min(1.0, MAX_TRANSLATION_ACCEL * dt / norm) : 1.0;
+      previous = new ChassisSpeeds(previous.vxMetersPerSecond + dx * scale,
+          previous.vyMetersPerSecond + dy * scale,
+          previous.omegaRadiansPerSecond + MathUtil.clamp(
+              target.omegaRadiansPerSecond - previous.omegaRadiansPerSecond,
+              -MAX_ANGULAR_ACCEL * dt, MAX_ANGULAR_ACCEL * dt));
+      return previous;
+    }
+  }
   private static final double ANGLE_KP = 3;
   private static final double ANGLE_KD = 0;
   private static final double ANGLE_MAX_VELOCITY = 5;
@@ -69,6 +99,7 @@ public class DriveCommands {
       DoubleSupplier xSupplier,
       DoubleSupplier ySupplier,
       DoubleSupplier omegaSupplier) {
+    var limiter = new DriveLimiter();
     return Commands.run(
         () -> {
           // Get linear velocity
@@ -89,13 +120,13 @@ public class DriveCommands {
           boolean isFlipped = DriverStation.getAlliance().isPresent()
               && DriverStation.getAlliance().get() == Alliance.Red;
           drive.runVelocity(
-              ChassisSpeeds.fromFieldRelativeSpeeds(
-                  speeds,
+               ChassisSpeeds.fromFieldRelativeSpeeds(
+                  limiter.apply(speeds),
                   isFlipped
                       ? drive.getRotation().plus(new Rotation2d(Math.PI))
                       : drive.getRotation()));
         },
-        drive);
+        drive).beforeStarting(() -> limiter.reset(drive));
   }
 
   /**
@@ -110,6 +141,7 @@ public class DriveCommands {
       DoubleSupplier xSupplier,
       DoubleSupplier ySupplier,
       Supplier<Rotation2d> rotationSupplier) {
+    var limiter = new DriveLimiter();
 
     // Create PID controller
     ProfiledPIDController angleController = new ProfiledPIDController(
@@ -139,8 +171,8 @@ public class DriveCommands {
           boolean isFlipped = DriverStation.getAlliance().isPresent()
               && DriverStation.getAlliance().get() == Alliance.Red;
           drive.runVelocity(
-              ChassisSpeeds.fromFieldRelativeSpeeds(
-                  speeds,
+               ChassisSpeeds.fromFieldRelativeSpeeds(
+                  limiter.apply(speeds),
                   isFlipped
                       ? drive.getRotation().plus(new Rotation2d(Math.PI))
                       : drive.getRotation()));
@@ -148,7 +180,10 @@ public class DriveCommands {
         drive)
 
         // Reset PID controller when command starts
-        .beforeStarting(() -> angleController.reset(drive.getRotation().getRadians()));
+        .beforeStarting(() -> {
+          angleController.reset(drive.getRotation().getRadians());
+          limiter.reset(drive);
+        });
   }
 
   /**

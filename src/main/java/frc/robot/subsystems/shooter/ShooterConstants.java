@@ -14,7 +14,7 @@ public class ShooterConstants {
     //phisycal info
         public static final int MOTOR_ID = 30; // id for main motor; note: motor must be on canivore bus
         public static final int FOLLOWER_ID = 31; // id for follower motor; note: motor must be on canivore bus
-        public static final double GEARING = 27/20;
+        public static final double GEARING = 27.0/20.0;
         public static final boolean INVERTED = true;
         public static final boolean FOLLOWER_INVERTED = true; // not the inverison of the motor, wether the motor is inverted from main
         public static final MotorMode NEUTRAL_MODE = MotorMode.COAST;
@@ -44,8 +44,8 @@ public class ShooterConstants {
         public static final double SIM_KV = 0;
         public static final double SIM_KA = 0;
     //limits
-        public static Current STATOR_LIMIT = Amps.of(200);
-        public static Current SUPPLY_LIMIT = Amps.of(80);
+        public static Current STATOR_LIMIT = Amps.of(100);
+        public static Current SUPPLY_LIMIT = Amps.of(50);
 
     //general
         public static final String SUBSYSTEM_TELEMETRY_NAME = "Shooter";

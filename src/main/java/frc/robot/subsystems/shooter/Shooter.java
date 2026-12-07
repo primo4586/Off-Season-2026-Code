@@ -66,6 +66,7 @@ public class Shooter extends SubsystemBase {
             .withIdleMode(NEUTRAL_MODE)
             .withStatorCurrentLimit(STATOR_LIMIT)
             .withSupplyCurrentLimit(SUPPLY_LIMIT)
+            .withClosedLoopRampRate(edu.wpi.first.units.Units.Seconds.of(0.25))
             .withFollowers(Pair.of(new TalonFX(FOLLOWER_ID, Constants.CAN_BUS_NAME), FOLLOWER_INVERTED));
     @SuppressWarnings("removal")
     private TalonFX talonFX = new TalonFX(MOTOR_ID, Constants.CAN_BUS_NAME);
@@ -139,7 +140,7 @@ public class Shooter extends SubsystemBase {
      * @return Shooter supply current.
      */
     public Current getSupplyCurrent() {
-        return m_inputs.statorcurrent;
+        return m_inputs.supplyCurrent;
     }
 
     /**
