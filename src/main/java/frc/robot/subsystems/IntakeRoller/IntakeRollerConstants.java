@@ -33,7 +33,7 @@ public class IntakeRollerConstants {
     public static final double INTAKE_VOLTAGE = 9;
     //LIMITS
     public static final Current STATOR_CURRENT_LIMIT = Amps.of(120);
-    public static final Current SUPPLY_CURRENT_LIMIT = Amps.of(100);
+    public static final Current SUPPLY_CURRENT_LIMIT = Amps.of(80);
     //Telematry
     public static final String SUBSYSTEM_TELEMETRY_NAME = "IntakeRoller";
     public static final String MOTOR_TELEMETRY_NAME = "IntakeRollerMotor";

@@ -68,7 +68,7 @@ import frc.robot.commands.DriveCommands;
  */
 public class RobotContainer {
         // The robot's subsystems and commands are defined here...
-        public DoubleSupplier speedMultiplier = () -> SmartDashboard.getNumber("speedMultiplier", 0.75);
+        public DoubleSupplier speedMultiplier = () -> SmartDashboard.getNumber("speedMultiplier", 1);
 
         private final Feeder feeder = new Feeder();
         private final Indexer indexer = new Indexer();
@@ -97,7 +97,7 @@ public class RobotContainer {
                 // Configure the trigger bindings
                 SmartDashboard.putNumber("shooter calibration RPM", 2000);
                 SmartDashboard.putNumber("hood angle degress", 0);
-                SmartDashboard.putNumber("speedMultiplier", 0.75);
+                SmartDashboard.putNumber("speedMultiplier", 1);
                 switch (Constants.currentMode) {
                         case REAL:
                                 // Real robot, instantiate hardware IO implementations
@@ -162,9 +162,9 @@ public class RobotContainer {
                 NamedCommands.registerCommand("shoot", commandGroupFactory.shoot());
                 NamedCommands.registerCommand("shoot with timeout",
                                 commandGroupFactory.shoot().withTimeout(Constants.SHOOT_TIMEOUT));
-                NamedCommands.registerCommand("open intake", intakeArm.OpenIntake());
+                NamedCommands.registerCommand("open intake", intakeArm.slowOpenWithVoltage());
                 NamedCommands.registerCommand("open intake slow", intakeArm.slowOpenWithVoltage());
-                NamedCommands.registerCommand("intake", intakeRoller.intake());
+                NamedCommands.registerCommand("intake", intakeRoller.intakeWithVoltage());
                 NamedCommands.registerCommand("stop all", commandGroupFactory.stopAll());
                 // setup auto
                 autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
@@ -205,7 +205,6 @@ public class RobotContainer {
          */
         private void configureBindings() {
                 m_operatorController.rightTrigger().whileTrue(commandGroupFactory.closeShoot(REST_SPEED));
-                m_driverController.leftStick().whileTrue(setSpeedMultiplier(1));
                 m_driverController.leftTrigger().whileTrue(commandGroupFactory.autoIntake());
                 m_driverController.povRight().whileTrue(setSpeedMultiplier(0.7));
                 m_driverController.rightTrigger().whileTrue(commandGroupFactory.passOrShoot());
@@ -237,7 +236,7 @@ public class RobotContainer {
                 m_driverController
                                 .back()
                                 .onTrue(
-                                                Commands.runOnce(
+                                          Commands.runOnce(
                                                                 () -> drive.setPose(
                                                                                 new Pose2d(drive.getPose()
                                                                                                 .getTranslation(),
@@ -262,12 +261,12 @@ public class RobotContainer {
         }
 
         public Command closeIntake() {
-                return intakeArm.CloseIntake();
+                return intakeArm.closeWithVoltage();
         }
 
         public Command setSpeedMultiplier(double newSpeedMultiplier) {
                 return Commands.run(() -> SmartDashboard.putNumber("speedMultiplier", newSpeedMultiplier))
-                                .finallyDo(() -> SmartDashboard.putNumber("speedMultiplier", 0.75));
+                                .finallyDo(() -> SmartDashboard.putNumber("speedMultiplier", 1));
         }
 
         public void changeIntakeState(MotorMode newMode) {
