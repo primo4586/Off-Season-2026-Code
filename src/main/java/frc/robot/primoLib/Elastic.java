@@ -16,7 +16,7 @@ public class Elastic {
   public static void displayAll(double time) {
     displayRobotPose();
     displayTimer(time);
-    displayHubStatus();
+    displayHubStatus(time);
     displayShiftTimer(time);
   }
 
@@ -70,8 +70,8 @@ public class Elastic {
   /**
    * Pushes the active/inactive state of our alliance hub to the dashboard.
    */
-  public static void displayHubStatus() {
-    SmartDashboard.putBoolean("Hub Active", isHubActive());
+  public static void displayHubStatus(double time) {
+    SmartDashboard.putBoolean("Hub Active", isHubActive(time));
   }
 
   /**
@@ -79,7 +79,7 @@ public class Elastic {
    * Both hubs are active during Auto, the Transition Shift, and End Game.
    * During Alliance Shifts 1-4, the hubs alternate based on FMS game data.
    */
-  public static boolean isHubActive() {
+  public static boolean isHubActive(double matchTime) {
     Optional<Alliance> allianceOpt = DriverStation.getAlliance();
     if (allianceOpt.isEmpty()) {
       return false; // Safely return false if FMS alliance assignment is missing
@@ -91,7 +91,7 @@ public class Elastic {
       return true;
     }
 
-    double matchTime = Timer.getMatchTime();
+
 
     // Transition Shift (140s -> 130s) and End Game (30s -> 0s) both hubs are active
     if (matchTime > 130 || matchTime <= 30) {

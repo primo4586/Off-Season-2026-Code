@@ -161,7 +161,7 @@ public class IntakeArm extends SubsystemBase {
      */
     public Command OpenAndCloseIntake() {
 
-        return Commands.repeatingSequence(arm.setVoltage(Volts.of(-10)).withTimeout(0.5),
+        return Commands.repeatingSequence(arm.setVoltage(Volts.of(-4)).withTimeout(0.5),
                 Commands.waitTime(Seconds.of(0.2)),
                 arm.setVoltage(Volts.of(4)).withTimeout(Seconds.of(0.5)), Commands.waitTime(Seconds.of(0.2)));
 

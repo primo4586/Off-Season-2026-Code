@@ -24,7 +24,7 @@ public class ShooterConstants {
         public static final ControlMode CONTROL_MODE = ControlMode.CLOSED_LOOP;
         public static final AngularVelocity SHOOT_SPEED = RPM.of(20);
         public static final AngularVelocity PASS_SPEED = RPM.of(3500);
-        public static final AngularVelocity REST_SPEED = RPM.of(240);
+        public static final AngularVelocity REST_SPEED = RPM.of(1000);
         public static final AngularVelocity MINMIUM_SHOOTING_SPEED = RPM.of(3000);
         // REAL PID
         public static final double REAL_KP = 0.5;

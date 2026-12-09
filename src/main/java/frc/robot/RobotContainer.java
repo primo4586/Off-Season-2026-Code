@@ -14,6 +14,7 @@ import frc.robot.subsystems.indexer.Indexer;
 import frc.robot.subsystems.IntakeArm.IntakeArm;
 import frc.robot.subsystems.IntakeArm.IntakeArmConstants;
 import frc.robot.subsystems.shooter.Shooter;
+import frc.robot.subsystems.shooter.ShooterConstants;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -150,7 +151,7 @@ public class RobotContainer {
                 // setup defualt commands and commandgroupfactory
                 feeder.setDefaultCommand(feeder.set(0));
                 hood.setDefaultCommand(hood.set(0));
-                shooter.setDefaultCommand(shooter.run(RPM.of(0)));
+                shooter.setDefaultCommand(shooter.run(ShooterConstants.REST_SPEED));
                 intakeRoller.setDefaultCommand(intakeRoller.set(0));
                 indexer.setDefaultCommand(indexer.set(0));
                 intakeArm.setDefaultCommand(intakeArm.setVoltage(Volts.of(0)));

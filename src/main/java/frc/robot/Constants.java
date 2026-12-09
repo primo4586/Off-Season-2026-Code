@@ -40,7 +40,7 @@ public final class Constants {
     public static ExterpolationMap HOOD_ANGLE_INTERPOLATION_MAP = new ExterpolationMap();
   }
   public static final Time MAXIMUM_SHOOT_WAIT_TIME = Seconds.of(0.3);
-  public static final Time SHOOT_TIMEOUT = Seconds.of(3);
+  public static final Time SHOOT_TIMEOUT = Seconds.of(10);
   public static final double HUB_ANGLE_RADS_THRESHOLD = 0.1;
   public static final Mode simMode = Mode.SIM;
   public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;

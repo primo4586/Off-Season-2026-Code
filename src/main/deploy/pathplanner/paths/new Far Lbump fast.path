@@ -64,16 +64,16 @@
     },
     {
       "anchor": {
-        "x": 6.225691868758916,
-        "y": 4.054407988587732
+        "x": 6.587132530120481,
+        "y": 4.177060240963855
       },
       "prevControl": {
-        "x": 6.369314577230673,
-        "y": 3.4468025156273336
+        "x": 6.893934637265179,
+        "y": 3.8844594812917856
       },
       "nextControl": {
-        "x": 6.082069160287158,
-        "y": 4.66201346154813
+        "x": 6.135317988209511,
+        "y": 4.607961056555997
       },
       "isLocked": false,
       "linkedName": null
@@ -168,7 +168,7 @@
     {
       "name": "Constraints Zone",
       "minWaypointRelativePos": 1.8906144496961672,
-      "maxWaypointRelativePos": 4.7,
+      "maxWaypointRelativePos": 3.0669975186104406,
       "constraints": {
         "maxVelocity": 1.0,
         "maxAcceleration": 2.0,
