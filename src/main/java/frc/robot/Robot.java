@@ -143,13 +143,7 @@ public class Robot extends LoggedRobot {
   public void autonomousInit() {
     timerTime = 160;
     m_robotContainer.changeIntakeState(MotorMode.BRAKE);
-    autonomousCommand = m_robotContainer.getAutonomousCommand();
     m_robotContainer.resetHood();
-
-    // schedule the autonomous command (example)
-    if (autonomousCommand != null) {
-      CommandScheduler.getInstance().schedule(autonomousCommand);
-    }
   }
 
   /** This function is called periodically during autonomous. */

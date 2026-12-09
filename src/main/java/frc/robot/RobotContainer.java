@@ -37,7 +37,7 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
-
+import static frc.robot.Constants.defualtSpeedMultiplier;
 import frc.robot.subsystems.IntakeRoller.IntakeRoller;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.GyroIO;
@@ -68,8 +68,10 @@ import frc.robot.commands.DriveCommands;
  * subsystems, commands, and trigger mappings) should be declared here.
  */
 public class RobotContainer {
+
+        
         // The robot's subsystems and commands are defined here...
-        public DoubleSupplier speedMultiplier = () -> SmartDashboard.getNumber("speedMultiplier", 1);
+        public DoubleSupplier speedMultiplier = () -> SmartDashboard.getNumber("speedMultiplier", defualtSpeedMultiplier);
 
         private final Feeder feeder = new Feeder();
         private final Indexer indexer = new Indexer();
@@ -98,7 +100,7 @@ public class RobotContainer {
                 // Configure the trigger bindings
                 SmartDashboard.putNumber("shooter calibration RPM", 2000);
                 SmartDashboard.putNumber("hood angle degress", 0);
-                SmartDashboard.putNumber("speedMultiplier", 1);
+                SmartDashboard.putNumber("speedMultiplier", defualtSpeedMultiplier);
                 switch (Constants.currentMode) {
                         case REAL:
                                 // Real robot, instantiate hardware IO implementations
@@ -151,7 +153,7 @@ public class RobotContainer {
                 // setup defualt commands and commandgroupfactory
                 feeder.setDefaultCommand(feeder.set(0));
                 hood.setDefaultCommand(hood.set(0));
-                shooter.setDefaultCommand(shooter.run(ShooterConstants.REST_SPEED));
+                shooter.setDefaultCommand(shooter.run(RPM.of(0)));
                 intakeRoller.setDefaultCommand(intakeRoller.set(0));
                 indexer.setDefaultCommand(indexer.set(0));
                 intakeArm.setDefaultCommand(intakeArm.setVoltage(Volts.of(0)));
@@ -205,21 +207,10 @@ public class RobotContainer {
          * joysticks}.
          */
         private void configureBindings() {
-                m_operatorController.rightTrigger().whileTrue(commandGroupFactory.closeShoot(REST_SPEED));
-                m_driverController.leftTrigger().whileTrue(commandGroupFactory.autoIntake());
-                m_driverController.povRight().whileTrue(setSpeedMultiplier(0.7));
-                m_driverController.rightTrigger().whileTrue(commandGroupFactory.passOrShoot());
-                m_driverController.rightBumper().whileTrue(commandGroupFactory.closeShoot(RPM.of(3400)));
-                m_driverController.leftBumper().whileTrue(commandGroupFactory.removeBalls());
-                m_driverController.start()
-                                .onTrue(Commands.parallel(hood.setVoltage(HoodConstants.RESET_VOLTAGE),
-                                                hood.setEncoderPostision(1)).withTimeout(0.3));
-                m_driverController.start().onFalse(hood.resetHood());
-                m_driverController.y().whileTrue(intakeArm.setVoltage(IntakeArmConstants.RESET_VOLTAGE));
-                m_driverController.y().onFalse(intakeArm.resetIntakeArm());
-                m_driverController.a().whileTrue(intakeArm.slowOpenWithVoltage());
-                m_driverController.b().onTrue(intakeArm.closeWithVoltage());
-                m_driverController.x().onTrue(intakeArm.openWithVoltage());
+                m_operatorController.rightTrigger().whileTrue(commandGroupFactory.closeShoot(RPM.of(2000)));
+                m_operatorController.leftTrigger().whileTrue(commandGroupFactory.autoIntake());
+                m_operatorController.y().whileTrue(intakeArm.setVoltage(IntakeArmConstants.RESET_VOLTAGE));
+                m_operatorController.y().onFalse(intakeArm.resetIntakeArm());
 
                 // normal movment
                 drive.setDefaultCommand(   
@@ -230,9 +221,6 @@ public class RobotContainer {
 
                                                 () -> -m_driverController.getRightX() * 0.75)
                                                 .withName("Drive"));
-                m_driverController
-                                .povLeft()
-                                .whileTrue(Commands.run(() -> drive.stopWithX()).withName("Lock Swerve"));
                 // gyro reset
                 m_driverController
                                 .back()
@@ -253,7 +241,7 @@ public class RobotContainer {
          * @return the command to run in autonomous
          */
         public Command getAutonomousCommand() {
-                return autoChooser.get();
+                return null;
         }
 
         public void resetHood() {
@@ -267,7 +255,7 @@ public class RobotContainer {
 
         public Command setSpeedMultiplier(double newSpeedMultiplier) {
                 return Commands.run(() -> SmartDashboard.putNumber("speedMultiplier", newSpeedMultiplier))
-                                .finallyDo(() -> SmartDashboard.putNumber("speedMultiplier", 1));
+                                .finallyDo(() -> SmartDashboard.putNumber("speedMultiplier", defualtSpeedMultiplier));
         }
 
         public void changeIntakeState(MotorMode newMode) {
@@ -275,8 +263,5 @@ public class RobotContainer {
         }
 
         public void periodic() {
-                Logger.recordOutput("Distance From Hub", PrimoCalc.getDistance(drive.getPose(), PrimoCalc.getHubPos()));
-                Logger.recordOutput("Interpolation result", PrimoCalc.interplateShooter().get().in(RPM));
-
         }
 }

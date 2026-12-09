@@ -8,6 +8,7 @@ import static edu.wpi.first.units.Units.Volts;
 import java.util.function.DoubleSupplier;
 
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -162,6 +163,7 @@ public class CommandGroupFactory {
      */
     public Command closeShoot(AngularVelocity shootingVelocity) {
         return Commands.parallel(
+                hood.run(Degrees.of(30)),
                 indexAndFeed(),
                 intakeArm.OpenAndCloseIntake(),
                 shooter.run(shootingVelocity));

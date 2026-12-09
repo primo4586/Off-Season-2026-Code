@@ -23,6 +23,7 @@ import frc.robot.util.interpolation.ExterpolationMap;
  * constants are needed, to reduce verbosity.
  */
 public final class Constants {
+  public static final double defualtSpeedMultiplier = 0.25;
   public static final String CAN_BUS_NAME = "canBus";
 
   public static class OperatorConstants {
